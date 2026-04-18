@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lazy_load_indexed_stack/lazy_load_indexed_stack.dart';
+import 'package:fade_lazy_load_indexed_stack/fade_lazy_load_indexed_stack.dart';
 
 void main() {
   runApp(const MainApp());
@@ -29,7 +29,7 @@ class _MainPageState extends State<MainPage> {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(title: const Text('Example')),
-        body: LazyLoadIndexedStack(
+        body: FadeLazyLoadIndexedStack(
           index: _index,
           preloadIndexes: const [2],
           children: const [

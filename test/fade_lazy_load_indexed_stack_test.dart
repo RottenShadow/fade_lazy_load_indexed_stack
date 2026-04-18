@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lazy_load_indexed_stack/lazy_load_indexed_stack.dart';
+import 'package:fade_lazy_load_indexed_stack/fade_lazy_load_indexed_stack.dart';
 
 void main() {
-  group('LazyLoadIndexedStack', () {
+  group('FadeLazyLoadIndexedStack', () {
     group('default behavior', () {
       testWidgets('only the selected index is loaded', (tester) async {
         const key = Key('default_test');
-        final lazyLoadIndexedStack = LazyLoadIndexedStack(
+        final lazyLoadIndexedStack = FadeLazyLoadIndexedStack(
           key: key,
           index: 0,
           children: [
@@ -31,7 +31,7 @@ void main() {
         // switch to index = 2
         await tester.pumpWidget(
           MaterialApp(
-            home: LazyLoadIndexedStack(
+            home: FadeLazyLoadIndexedStack(
               key: key,
               index: 2,
               children: [
@@ -55,9 +55,10 @@ void main() {
     });
 
     group('#preloadIndexes', () {
-      testWidgets('Only indexes in preloadIndexes should be preloaded', (tester) async {
+      testWidgets('Only indexes in preloadIndexes should be preloaded',
+          (tester) async {
         const key = Key('preload_test');
-        final lazyLoadIndexedStack = LazyLoadIndexedStack(
+        final lazyLoadIndexedStack = FadeLazyLoadIndexedStack(
           key: key,
           index: 0,
           preloadIndexes: const [1, 3],
@@ -81,9 +82,11 @@ void main() {
     });
 
     group('#autoDisposeIndexes', () {
-      testWidgets('Widgets in autoDisposeIndexes should be disposed when not visible', (tester) async {
+      testWidgets(
+          'Widgets in autoDisposeIndexes should be disposed when not visible',
+          (tester) async {
         const key = Key('auto_dispose_test');
-        final lazyLoadIndexedStack = LazyLoadIndexedStack(
+        final lazyLoadIndexedStack = FadeLazyLoadIndexedStack(
           key: key,
           index: 0,
           autoDisposeIndexes: const [2, 4],
@@ -108,7 +111,7 @@ void main() {
         // switch to index = 2
         await tester.pumpWidget(
           MaterialApp(
-            home: LazyLoadIndexedStack(
+            home: FadeLazyLoadIndexedStack(
               key: key,
               index: 2,
               autoDisposeIndexes: const [2, 4],
@@ -133,7 +136,7 @@ void main() {
         // back to index = 0 (3 should be disposed)
         await tester.pumpWidget(
           MaterialApp(
-            home: LazyLoadIndexedStack(
+            home: FadeLazyLoadIndexedStack(
               key: key,
               index: 0,
               autoDisposeIndexes: const [2, 4],
@@ -158,7 +161,7 @@ void main() {
         // switch back to index = 2 (3 should be rebuilt)
         await tester.pumpWidget(
           MaterialApp(
-            home: LazyLoadIndexedStack(
+            home: FadeLazyLoadIndexedStack(
               key: key,
               index: 2,
               autoDisposeIndexes: const [2, 4],

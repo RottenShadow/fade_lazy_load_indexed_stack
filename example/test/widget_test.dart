@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lazy_load_indexed_stack_example/main.dart';
+import 'package:fade_lazy_load_indexed_stack_example/main.dart';
 
 void main() {
-  testWidgets('lazy load page2 after bottom navigation item tapped', (WidgetTester tester) async {
+  testWidgets('lazy load page2 after bottom navigation item tapped',
+      (WidgetTester tester) async {
     // Build our app and trigger a frame.
     await tester.pumpWidget(const MainApp());
 
