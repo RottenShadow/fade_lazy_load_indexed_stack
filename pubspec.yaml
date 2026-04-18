@@ -1,4 +1,4 @@
-name: lazy_load_indexed_stack
+name: fade_lazy_load_indexed_stack
 description: A package that extends IndexedStack to allow for lazy loading.
 version: 1.2.1
 homepage: https://github.com/okaryo/lazy_load_indexed_stack
