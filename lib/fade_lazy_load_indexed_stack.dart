@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 /// An extended IndexedStack that builds the required widget only when it is needed, and returns the pre-built widget when it is needed again.
-class LazyLoadIndexedStack extends StatefulWidget {
+class FadeLazyLoadIndexedStack extends StatefulWidget {
   /// Widget to be built when not loaded. Default widget is [Container].
   late final Widget unloadWidget;
 
@@ -23,6 +23,9 @@ class LazyLoadIndexedStack extends StatefulWidget {
   /// The index of the child to show.
   final int index;
 
+  /// The duration of the animation.
+  final Duration duration;
+
   /// The widgets below this widget in the tree.
   ///
   /// A child widget will not be built until the index associated with it is specified.
@@ -30,7 +33,7 @@ class LazyLoadIndexedStack extends StatefulWidget {
   final List<Widget> children;
 
   /// Creates LazyLoadIndexedStack that wraps IndexedStack.
-  LazyLoadIndexedStack({
+  FadeLazyLoadIndexedStack({
     super.key,
     Widget? unloadWidget,
     this.preloadIndexes = const [],
@@ -40,33 +43,51 @@ class LazyLoadIndexedStack extends StatefulWidget {
     this.textDirection,
     required this.index,
     required this.children,
+    this.duration = const Duration(milliseconds: 800),
   }) {
     this.unloadWidget = unloadWidget ?? Container();
   }
 
   @override
-  LazyLoadIndexedStackState createState() => LazyLoadIndexedStackState();
+  FadeLazyLoadIndexedStackState createState() =>
+      FadeLazyLoadIndexedStackState();
 }
 
-class LazyLoadIndexedStackState extends State<LazyLoadIndexedStack> {
+class FadeLazyLoadIndexedStackState extends State<FadeLazyLoadIndexedStack>
+    with SingleTickerProviderStateMixin {
   late List<Widget> _children;
   final _stackKey = GlobalKey();
+  late AnimationController _controller;
 
   @override
   void initState() {
+    _controller = AnimationController(vsync: this, duration: widget.duration);
+    _controller.forward();
     super.initState();
 
     _children = _initialChildren();
 
-    final conflictingIndexes = widget.preloadIndexes.toSet().intersection(widget.autoDisposeIndexes.toSet());
+    final conflictingIndexes = widget.preloadIndexes
+        .toSet()
+        .intersection(widget.autoDisposeIndexes.toSet());
     if (conflictingIndexes.isNotEmpty) {
-      debugPrint('[LazyLoadIndexedStack] Warning: The same index is in both preloadIndexes and autoDisposeIndexes. '
+      debugPrint(
+          '[LazyLoadIndexedStack] Warning: The same index is in both preloadIndexes and autoDisposeIndexes. '
           'It will be preloaded initially but disposed when not visible. Conflicting indexes: $conflictingIndexes');
     }
   }
 
   @override
-  void didUpdateWidget(final LazyLoadIndexedStack oldWidget) {
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(final FadeLazyLoadIndexedStack oldWidget) {
+    if (widget.index != oldWidget.index) {
+      _controller.forward(from: 0.0);
+    }
     super.didUpdateWidget(oldWidget);
 
     if (widget.children.length != oldWidget.children.length) {
