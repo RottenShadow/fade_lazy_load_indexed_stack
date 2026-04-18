@@ -101,13 +101,16 @@ class FadeLazyLoadIndexedStackState extends State<FadeLazyLoadIndexedStack>
 
   @override
   Widget build(final BuildContext context) {
-    return IndexedStack(
-      key: _stackKey,
-      index: widget.index,
-      alignment: widget.alignment,
-      textDirection: widget.textDirection,
-      sizing: widget.sizing,
-      children: _children,
+    return FadeTransition(
+      opacity: _controller,
+      child: IndexedStack(
+        key: _stackKey,
+        index: widget.index,
+        alignment: widget.alignment,
+        textDirection: widget.textDirection,
+        sizing: widget.sizing,
+        children: _children,
+      ),
     );
   }
 
